@@ -1,0 +1,184 @@
+// Functionpack test 10 (Stable Release)
+async function gamble1(name='An unnamed player') {
+    let result = pickRandomSecure(['Death', 'Nothing', 'XP', 'Squares', 'A crashfuck', 'Eaten', 'Pentagons', 'Lock in place']);
+    broadcast(name + ": Let's go gambling!", '#505050');
+    broadcast(name + ' Gambled on (G1) and got: ' + result, '#505050');
+
+    switch (result) {
+        case 'XP':
+            setEntity('gem');
+            broadcast("idk what im doing: Alright, " + name + ", nothing to worry about here :) it is just some XP", '#505050');
+            break;
+            
+        case 'Squares':
+            setEntity('square', 5);
+            broadcast(name + ': Aww dang it!', '#505050');
+            let lastsquaretype = pickRandomSecure([
+                "ascendedSplitterSquare", "ascendedSquare", "ascendedSquareProp", "autoSquareDrone",
+                "autoSquareDroneTurret", "awp26Square", "AWP30AutoSquarePropA", "AWP30AutoSquarePropB",
+                "AWP30AutoSquarePropC", "AWP30AutoSquarePropD", "awpo2squareA", "awpo2squareAA",
+                "awpo5squareA", "awpo5squareB", "awpo5squareC", "awpo5squareD", "basicsquare",
+                "boomsquare", "bulletsquare", "destroyCrasherSquare", "greensplitterSplitterSquare",
+                "greensplitterSquare", "greenSquare", "greensummonerSquare", "heptahedronSquare",
+                "hexahedronSquare", "ivorySquare", "lavenderSquare", "missilusSquareProp1",
+                "missilusSquareProp2", "mysticSquare", "obsidianSquare", "obsidianSquareStill",
+                "orangeSquare", "PCUsquare", "PDK_Square", "scutiSquare", "singularSquare",
+                "splitterSplitterSquare", "splitterSquare", "splitterSquare2", "square",
+                "squareAutoTurret", "squarebad", "squareChainPCU", "squareChainPCU2",
+                "squareChainPCU3", "squareChainPCU4", "squareColony", "squareColonySpawner",
+                "squareDrone", "squareGunSentry", "squareGunSentryPlayable", "squareNest",
+                "squareProp", "squareSanctuary", "squareSwarmer", "squareSwarmerAI",
+                "squireSquare", "summonerSquare", "summonerBullet", "summonerLite",
+                "summonerLiteAI", "swarmSquare", "swarmSquareAI", "UYSquareDrone", "yellowSquareProp"
+            ]);
+            broadcast("idk what im doing: Ok " + name + ", hey it's some squares delivered. but what did the label say... i forgot... OH! it was: " + lastsquaretype, '#505050');
+            break;
+            
+        case 'A crashfuck':
+            broadcast(name + ': Aww dang it!', '#505050');
+            setEntity('crashfuck'); 
+            broadcast(name + ': Aww dang it!', '#505050');
+            broadcast("idk what im doing: So " + name + ", YOU GOT A CRASHER BOMB!!!!!!!!!!", '#505050');
+            break;
+            
+        case 'Eaten':
+            setTank('shove31'); 
+            broadcast(name + ': Aww dang it!', '#505050');
+            broadcast("idk what im doing: Alright, now " + name + ", You look so tasty... i'm glad i'm hungry!", '#505050');
+            setTeam(5);
+            await wait(15000);
+            setTeam(1);
+            break;
+            
+        case 'Pentagons':
+            broadcast(name + ': Aww dang it!', '#505050');
+            let lastpentagontype = pickRandomSecure([
+                'alphaPentagon', 'ascendedPentagon', 'ascendedPentagonAI', 'ascendedPentagonAIbase',
+                'ascendedPentagonProp', 'betaPentagon', 'boompentagon', 'cagepentagon',
+                'cranberryPentagon', 'fuckinpentagon', 'greenBetaPentagon', 'greenPentagon',
+                'lavenderBetaPentagon', 'lavenderPentagon', 'mysticBetaPentagon', 'mysticPentagon',
+                'obsidianAlphaPentagon', 'obsidianBetaPentagon', 'obsidianPentagon', 'orangeBetaPentagon',
+                'orangePentagon', 'pentagon', 'pentagonColony', 'pentagonCrasher', 'pentagonDrone',
+                'pentagonProp', 'protpentagon', 'seniorPentagon', 'singularPentagon', 'splitterBetaPentagon',
+                'splitterPentagon', 'splitterPentagonprop', 'splitterSplitterPentagon', 'voidPentagon',
+                'voidPentagonAI', 'voidPentagonAIWeaker'
+            ]);
+            setEntity(lastpentagontype); 
+            broadcast('idk what im doing: So ' + name + ', You got uhh i guess umm whatever a ' + lastpentagontype + ' is.', '#505050');
+            break;
+            
+        case 'Death':
+            broadcast(name + ': Aww dang it!', '#505050');
+            broadcast('idk what im doing: So ' + name + ', You WILL DIE', '#505050');
+            break;
+            
+        case 'Nothing':
+            broadcast(name + ': At least it is better than death!', '#505050');
+            broadcast('idk what im doing: So ' + name + ', You got nothing! Womp womp womp', '#505050');
+            break;
+            
+        case 'Lock in place':
+            broadcast(name + ': Aww dang it!', '#505050');
+            broadcast('idk what im doing: So ' + name + ', You got... ok so i will MAKE YOU STUCK!!!!!!', '#505050');
+            break;
+    }
+}
+
+function pickRandomSecure(arr) {
+    if (arr.length === 0) return undefined;
+    const buffer = new Uint32Array(1);
+    crypto.getRandomValues(buffer);
+    // Perfectly uniform distribution calculation
+    const randomIndex = Math.floor((buffer[0] / (0xffffffff + 1)) * arr.length);
+    return arr[randomIndex];
+}
+
+const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+async function anim1() {
+    setTank('shove11'); await wait(500);
+    setTank('shove12'); await wait(500);
+    setTank('shove13'); await wait(2000);
+    setTank('shove14'); await wait(500);
+    setTank('shove15'); await wait(500);
+    setTank('shove16'); await wait(500);
+    setTank('shove17'); await wait(2000);
+    setTank('shove18'); await wait(500);
+    setTank('shove19'); await wait(500);
+    setTank('shove20'); await wait(500);
+    setTank('shove21'); await wait(2000);
+    setTank('shove22'); await wait(500);
+    setTank('shove23'); await wait(500);
+    setTank('shove24'); await wait(500);
+    setTank('shove25'); await wait(500);
+    setTank('shove26'); await wait(500);
+    setTank('shove27'); await wait(500);
+    setTank('shove28'); await wait(500);
+    setTank('shove29'); await wait(500);
+    setTank('shove30'); await wait(500);
+    setTank('shove31');
+}
+
+function vote(option1, option2) {
+    broadcast("vote: " + option1 + " or " + option2, "#505050");
+}
+
+function gamble(name, results=['Win','Lose','Lost','Loss'], onwhat='a standard gambling thingy') {
+    broadcast(name + ' Gambled on (' + onwhat + ') and got: ' + pickRandomSecure(results), '#505050');
+}
+
+function grid(gridSize, startX, startY, wallSize = 30, delay1 = 30) {
+    const spacing = wallSize * 2;
+    let delay = 0;
+    
+    for (let y1 = 0; y1 < gridSize * spacing; y1 += spacing) {
+        for (let x1 = 0; x1 < gridSize * spacing; x1 += spacing) {
+            setTimeout(() => {
+                spawnEntity("mazeObstacle", x1 + startX, y1 + startY, -100, 16, wallSize, 0);
+            }, delay);
+            delay += delay1;
+        }
+    }
+}
+
+function tp() {
+    let x = Math.floor(Math.random() * 2001);
+    let y = Math.floor(Math.random() * 2001);
+    teleport(x, y);
+    console.log(`Teleported to: ${x}, ${y}`);
+}
+
+function spamBroadcast(text, color, count, delay) {
+    let iterations = 0;
+    const interval = setInterval(() => {
+        if (iterations >= count) {
+            clearInterval(interval);
+            console.log("%c[Spam Done] Finished broadcasting!", "color: #505050; font-weight: bold;");
+            return;
+        }
+        if (typeof broadcast === "function") {
+            broadcast(text, color);
+        } else {
+            console.error("The 'broadcast' function was not found in the global scope.");
+            clearInterval(interval);
+            return;
+        }
+        iterations++;
+    }, delay);
+}
+
+function spawnEntityList(entityArray) {
+    if (!Array.isArray(entityArray) || entityArray.length === 0) {
+        console.log("No entities to spawn!");
+        return;
+    }
+    entityArray.forEach(entity => {
+        spwnalotof(entity);
+    });
+}
+
+function spwnalotof(entity, team=1, color=0, size=12, value=0) {
+    for (let i = 0; i < 50; i++) {
+        spawnEntity(entity, Math.random() * 2000, Math.random() * 2000, team, color, size, value);
+    }
+}
